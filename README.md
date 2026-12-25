@@ -1,5 +1,7 @@
 # 红果短剧 NAS 网页版（飞牛 fnOS + Docker Wine + 移动端适配改造）
 
+[English](README.en.md) | 简体中文
+
 把 Windows 版 `hongguo-tv-core.exe` 放进飞牛 NAS 的 Docker 容器（Ubuntu + Wine）运行，对外通过 Nginx 暴露网页端，并注入定制移动端适配脚本与样式。手机浏览器直接访问 NAS IP（或 Tailscale IP）即可看剧，无需装 App、无需外接转接盒。
 
 ## 架构与端口
@@ -17,7 +19,7 @@
 3. **横屏全屏适配**（`orientation: landscape` 且高度 ≤ 540px）：隐藏多余顶栏、视频铺满屏幕、侧边抽屉改浮层、`☰` 菜单一键打开。
 4. **点击播放/暂停 + 视觉反馈**：点视频画面切换播放/暂停，中央弹出 ▶ / ❚❚ 圆形图标反馈。
 5. **隐藏控制栏首点只显示**：进度条自动隐藏后，第一次轻点只唤出进度条与功能按钮（不打断播放），显示状态下再点才切暂停/播放。
-6. **进度条单点 + 拖动跳播**：全宽 266px 触控轨道（36px 高热区，`touch-action: none`），支持点哪跳哪、按住拖动（大圆点 + 实时时间气泡预览），松手精准跳转，不触发上下滑切集也不误暂停。
+6. **进度条单点 + 拖动跳播**：全宽触控轨道（36px 高热区，`touch-action: none`），支持点哪跳哪、按住拖动（大圆点 + 实时时间气泡预览），松手精准跳转，不触发上下滑切集也不误暂停。
 
 ## 目录结构
 
@@ -50,9 +52,9 @@ docker logs --tail 20 hongguo-core
 # 预期看到核心 listening on 127.0.0.1:8797 且无 wine 报错
 ```
 
-如需 Basic Auth 密码保护（当前默认 `auth_basic off`，可直接公网/内网访问前先按需开启）：
+如需 Basic Auth 密码保护（当前默认 `auth_basic off`）：
 ```bash
-sudo apt-get install -y apache2-utils   # 或 openssl 命令
+sudo apt-get install -y apache2-utils
 htpasswd -cB data/.htpasswd admin
 # 把 nginx.conf 里 auth_basic off; 改为 auth_basic "Hongguo"; 然后
 docker compose restart web
@@ -70,3 +72,7 @@ bash deploy.sh
 
 - 家里局域网（同一 Wi-Fi）：`http://192.168.31.111:18080`（第二账号 `http://192.168.31.111:18081`）
 - 外网/蜂窝网络：手机装 Tailscale 并登录同一账号，访问 NAS 的 Tailscale IP，例如 `http://100.82.52.44:18080`。手机端把网页“添加到主屏幕”可获得接近 App 的全屏体验。
+
+## 隐私与安全说明
+
+仓库不包含运行数据目录 `data/`（登录 Cookie、播放历史）、`.htpasswd` 密码文件或构建日志。克隆部署后会生成全新的干净运行环境，首次使用请在手机网页里自行登录红果账号。
