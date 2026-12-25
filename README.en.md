@@ -4,6 +4,8 @@ English | [简体中文](README.md)
 
 Run the Windows `hongguo-tv-core.exe` inside an Ubuntu + Wine Docker container on a fnOS NAS, expose the web UI through Nginx, and inject custom mobile CSS/JS. Watch dramas directly in a phone browser using the NAS IP (or Tailscale IP) — no Android app or external adapter box required.
 
+![Mobile playback and touch scrubbing](docs/screenshot-mobile-scrub.png)
+
 ## Architecture & Ports
 
 - **core container**: `ubuntu` + `wine` running `hongguo-tv-core.exe -port 8797 -data-dir Z:\data\hgdata` (binds to `127.0.0.1` only).

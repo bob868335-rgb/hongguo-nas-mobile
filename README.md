@@ -4,6 +4,8 @@
 
 把 Windows 版 `hongguo-tv-core.exe` 放进飞牛 NAS 的 Docker 容器（Ubuntu + Wine）运行，对外通过 Nginx 暴露网页端，并注入定制移动端适配脚本与样式。手机浏览器直接访问 NAS IP（或 Tailscale IP）即可看剧，无需装 App、无需外接转接盒。
 
+![手机端播放与进度条拖动实测](docs/screenshot-mobile-scrub.png)
+
 ## 架构与端口
 
 - **core 容器**：`ubuntu` + `wine` 运行 `hongguo-tv-core.exe -port 8797 -data-dir Z:\data\hgdata`（仅监听容器/宿主机 `127.0.0.1`）。
