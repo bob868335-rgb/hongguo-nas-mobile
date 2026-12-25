@@ -1,0 +1,19 @@
+services:
+  core:
+    image: hongguo-core:latest
+    container_name: hongguo-core-wife
+    network_mode: host
+    restart: always
+    volumes:
+      - ./data:/data
+      - ./start.sh:/app/start.sh:ro
+    entrypoint: ["/bin/sh", "/app/start.sh"]
+
+  web:
+    image: nginx:1.29-alpine
+    container_name: hongguo-web-wife
+    network_mode: host
+    restart: always
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./mobile:/etc/nginx/mobile:ro
